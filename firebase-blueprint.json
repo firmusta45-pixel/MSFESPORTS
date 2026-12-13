@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "PublicAppConfig": {
+      "title": "PublicAppConfig",
+      "description": "Global branding, hero banner, marquee notice, UPI deposit ID, custom QR image URL, and support link editable by Admin.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string", "description": "Display brand name (1-30 chars)" },
+        "heroTitle": { "type": "string", "description": "Hero banner headline (1-80 chars)" },
+        "heroSubtitle": { "type": "string", "description": "Hero banner subheadline (0-240 chars)" },
+        "noticeText": { "type": "string", "description": "Scrolling announcement notice text (0-300 chars)" },
+        "adminUpiId": { "type": "string", "description": "Admin UPI ID for deposits and auto QR generation (0-100 chars)" },
+        "customQrUrl": { "type": "string", "description": "Optional custom QR image URL (0-500 chars)" },
+        "supportLink": { "type": "string", "description": "Support WhatsApp or Telegram URL (0-500 chars)" },
+        "minDeposit": { "type": "integer", "description": "Minimum deposit amount in INR" },
+        "minWithdraw": { "type": "integer", "description": "Minimum withdrawal amount in INR" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update (FieldValue.serverTimestamp())" }
+      },
+      "required": [
+        "appName",
+        "heroTitle",
+        "heroSubtitle",
+        "noticeText",
+        "adminUpiId",
+        "customQrUrl",
+        "supportLink",
+        "minDeposit",
+        "minWithdraw",
+        "updatedAt"
+      ]
+    },
+    "AdminSecurityConfig": {
+      "title": "AdminSecurityConfig",
+      "description": "Admin-only UI lock PIN stored privately for screen-level privacy.",
+      "type": "object",
+      "properties": {
+        "adminPin": { "type": "string", "description": "Admin UI lock PIN (4-12 chars)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update (FieldValue.serverTimestamp())" }
+      },
+      "required": ["adminPin", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted admin allowlist document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Admin email address" },
+        "label": { "type": "string", "description": "Admin display label" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": ["email", "label", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player profile, in-game UID, wallet balance, and account status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "displayName": { "type": "string", "description": "Player display name (1-60 chars)" },
+        "email": { "type": "string", "description": "Player Google email (PII, restricted to owner/admin)" },
+        "phoneNumber": { "type": "string", "description": "Player mobile phone number collected during sign-up (0-20 chars, PII restricted to owner/admin)" },
+        "gameUid": { "type": "string", "description": "In-game name or numeric UID (0-40 chars)" },
+        "walletBalance": { "type": "integer", "description": "Available INR wallet balance (>= 0)" },
+        "banned": { "type": "boolean", "description": "Whether account is suspended by admin" },
+        "joinedCount": { "type": "integer", "description": "Total tournaments joined by player" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Immutable creation server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update server timestamp" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "gameUid",
+        "walletBalance",
+        "banned",
+        "joinedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JoinedMatch": {
+      "title": "JoinedMatch",
+      "description": "User-scoped record of a tournament the player has joined.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "description": "Referenced tournament document ID" },
+        "gameUid": { "type": "string", "description": "Player in-game UID at registration time" },
+        "entryFee": { "type": "integer", "description": "Entry fee paid in INR" },
+        "joinedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of registration" }
+      },
+      "required": ["tournamentId", "gameUid", "entryFee", "joinedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Esports tournament match card with prize pool, per-kill reward, entry fee, slots, and room credentials.",
+      "type": "object",
+      "properties": {
+        "game": { "type": "string", "description": "Game title e.g. BGMI, Free Fire, Ludo (1-40 chars)" },
+        "title": { "type": "string", "description": "Tournament headline (1-80 chars)" },
+        "matchTime": { "type": "string", "description": "Scheduled date and time label (1-60 chars)" },
+        "prizePool": { "type": "integer", "description": "Total prize pool in INR" },
+        "perKill": { "type": "integer", "description": "Per-kill reward in INR" },
+        "entryFee": { "type": "integer", "description": "Entry fee in INR" },
+        "filledSlots": { "type": "integer", "description": "Current number of joined players" },
+        "maxSlots": { "type": "integer", "description": "Maximum player capacity" },
+        "roomId": { "type": "string", "description": "Custom room ID set by admin before match" },
+        "roomPassword": { "type": "string", "description": "Custom room password set by admin" },
+        "status": { "type": "string", "enum": ["open", "live", "completed"], "description": "Tournament lifecycle status" },
+        "visibility": { "type": "string", "enum": ["public", "draft"], "description": "Visibility filter for public listing" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Immutable creation server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update server timestamp" }
+      },
+      "required": [
+        "game",
+        "title",
+        "matchTime",
+        "prizePool",
+        "perKill",
+        "entryFee",
+        "filledSlots",
+        "maxSlots",
+        "roomId",
+        "roomPassword",
+        "status",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TournamentEntry": {
+      "title": "TournamentEntry",
+      "description": "Player registration entry under a specific tournament.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Player Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Player name" },
+        "gameUid": { "type": "string", "description": "Player in-game UID" },
+        "joinedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of entry" }
+      },
+      "required": ["userId", "displayName", "gameUid", "joinedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Deposit, withdrawal, match entry, or admin balance adjustment transaction record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner player Firebase Auth UID" },
+        "userName": { "type": "string", "description": "Owner player display name" },
+        "userEmail": { "type": "string", "description": "Owner player email" },
+        "type": { "type": "string", "enum": ["deposit", "withdraw", "entry", "admin_adjust"], "description": "Transaction category" },
+        "amount": { "type": "integer", "description": "Amount in INR" },
+        "detail": { "type": "string", "description": "UTR reference, UPI ID, or match title detail" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "description": "Verification status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Immutable creation server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update server timestamp" }
+      },
+      "required": [
+        "userId",
+        "userName",
+        "userEmail",
+        "type",
+        "amount",
+        "detail",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/PublicAppConfig" },
+      "description": "App-wide branding, UPI/QR settings ('public') and admin UI PIN ('admin_security')."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Explicit trusted admin role documents keyed by Firebase Auth UID."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Player account profiles and wallet balances isolated per user."
+    },
+    "/users/{userId}/joined_matches/{tournamentId}": {
+      "schema": { "$ref": "#/entities/JoinedMatch" },
+      "description": "User-scoped subcollection tracking tournaments joined by the player."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Published esports tournaments with prize pool, slots, and room details."
+    },
+    "/tournaments/{tournamentId}/entries/{userId}": {
+      "schema": { "$ref": "#/entities/TournamentEntry" },
+      "description": "Roster of players registered for each tournament."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Audit log of deposit requests, withdrawal requests, match entries, and admin balance adjustments."
+    }
+  }
+}

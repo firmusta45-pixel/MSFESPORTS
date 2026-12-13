@@ -1,0 +1,6 @@
+{
+  "name": "MSF",
+  "description": "Esports tournament app with live match display, UPI QR deposits, withdrawals, and a real-time Admin Panel powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">MSF</string>
+    <string name="sign_in_with_google">Admin / Google Sign-In</string>
+    <string name="sign_up_with_google">Sign up with Google</string>
+    <string name="sign_up">Register</string>
+    <string name="sign_in">Login</string>
+    <string name="mobile_number_label">Mobile Number (10 digits)</string>
+    <string name="send_otp">Send OTP</string>
+    <string name="verify_otp">Verify OTP &amp; Continue</string>
+    <string name="resend_otp">Resend OTP</string>
+    <string name="change_number">Change Number</string>
+    <string name="complete_signup_title">Add Your Mobile Number</string>
+    <string name="save_and_continue">Save &amp; Continue</string>
+    <string name="auth_subtitle">Join daily esports tournaments, scan UPI QR to deposit, and track live payouts.</string>
+    <string name="tab_matches">Matches</string>
+    <string name="tab_my_games">My Games</string>
+    <string name="tab_wallet">Wallet</string>
+    <string name="tab_profile">Profile</string>
+    <string name="admin_panel">Admin Panel</string>
+    <string name="exit_admin">Exit Admin</string>
+    <string name="admin_pin_prompt">Enter Admin Lock PIN</string>
+    <string name="unlock_admin">Unlock</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="deposit">Deposit</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="copy_upi">Copy UPI</string>
+    <string name="pay_via_upi">Pay App</string>
+    <string name="submit_deposit">Submit Deposit Request</string>
+    <string name="request_withdraw">Request Withdrawal</string>
+    <string name="save_profile">Save Profile</string>
+    <string name="contact_support">Contact Support</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="add_tournament">Add Tournament</string>
+    <string name="save_settings">Save All Changes</string>
+    <string name="suspended_notice">Your account has been suspended by an administrator. Contact support for help.</string>
+</resources>
